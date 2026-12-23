@@ -93,6 +93,14 @@ For the detailed feature matrix, benchmarks, limitations, and test notes, see [d
 - **Wine is not a security sandbox.** Windows applications can access files available to your macOS user. New environments avoid mapping the entire Mac disk as the Windows `Z:` drive, but this is not a security boundary. Only run software you trust.
 - **Not every Windows application is compatible.** Some programs require a full Windows installation. A future optional virtual-machine approach would require your own Windows license.
 
+## Apple Silicon iPadOS (M1 and later)
+
+Keainie is currently a **macOS application**. An M-series iPad also uses Apple silicon, but it runs iPadOS and cannot use the existing Mac app and Wine runtime as-is. **Native iPadOS support and local Windows-game compatibility have not been implemented or verified.**
+
+The planned iPad direction is a touch-first **Keainie iPad Companion**: a native iPad app that pairs securely with a Mac running Keainie, then provides remote controls and a streamed display while the Mac runs Wine. A separate research track will investigate whether any local runtime components can be supported on iPadOS within Apple's platform rules.
+
+The first hardware target for this work is an M1 iPad. See the [Apple Silicon iPadOS compatibility plan](docs/ipados-compatibility.md) for the proposed architecture, security requirements, test matrix, and milestones. Mac benchmark results must not be presented as iPad results.
+
 ## Build from source (developers)
 
 A Rust toolchain is required:
